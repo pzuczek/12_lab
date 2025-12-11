@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Panel Sterowania S7-1200 - Metoda Bezpośrednia</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .data-field {
+        margin: 10px;
+        padding: 5px;
+        border: 1px solid #020202;
+      }
+      .data-label {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Odczyt i Zapis Danych z PLC (Metoda Bezpośrednia)</h1>
+
+    <h2>1. Odczyt Danych (Monitoring)</h2>
+    <div class="data-field">
+      <p>
+        <span class="data-label">Aktualna Temperatura (Word):</span>
+        **:="Data_block_1".Temp_Current:** &deg;C
+      </p>
+    </div>
+
+    <div class="data-field">
+      <p>
+        <span class="data-label">Status Pompy 1 (Boolean/Bit):</span>
+        Pompa 1: **:="Data_block_1".Pump_Status:**
+      </p>
+    </div>
+
+    <h2>2. Zadawanie Wartości (Zapis)</h2>
+    <form action="" method="post">
+      <label for="setpoint"
+        ><span class="data-label"
+          >Zadana Wartość Temperatury (INT):</span
+        ></label
+      >
+
+      <input type="number" id="setpoint"
+      name="**:="Data_block_1".Temp_SetPoint:**"
+      value="**:="Data_block_1".Temp_SetPoint:**" required>
+
+      <button type="submit">Zastosuj Nową Wartość</button>
+    </form>
+
+    <hr />
+
+    <h2>3. Zapis Bitowy (Włącz/Wyłącz)</h2>
+    <form action="" method="post">
+      <label for="start_bit"
+        ><span class="data-label">Uruchom Proces:</span></label
+      >
+
+      <input type="checkbox" id="start_bit"
+      name="**:="Data_block_1".Process_Start:**" value="1">
+
+      <button type="submit">Zmień Status</button>
+    </form>
+  </body>
+</html>
