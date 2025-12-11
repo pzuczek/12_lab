@@ -3,6 +3,8 @@
   <head>
     <title>Panel Sterowania S7-1200 - Metoda Bezpośrednia</title>
 
+    <meta http-equiv="refresh" content="2" />
+
     <style>
       body {
         font-family: Arial, sans-serif;
@@ -17,6 +19,29 @@
       }
     </style>
   </head>
+
+  <!-- inne odświeżanie -->
+  <!-- <script>
+    /**
+     * FUNKCJA ODŚWIEŻAJĄCA DANE AWP
+     * * AP_GenDataRefresh() to wbudowana funkcja dostępna w serwerze
+     * WWW sterownika S7-1200/1500, która inicjuje odczyt nowych
+     * wartości z PLC dla wszystkich zdefiniowanych tagów AWP.
+     */
+    function refreshData() {
+        AP_GenDataRefresh(); 
+    }
+
+    // Uruchomienie odświeżania po załadowaniu strony
+    window.onload = function() {
+        // Ustawia wywołanie funkcji refreshData co 2000 milisekund (2 sekundy)
+        setInterval(refreshData, 2000); 
+    };
+</script> -->
+
+</body>
+</html>
+
   <body>
     <h1>Odczyt i Zapis Danych z PLC (Metoda Bezpośrednia)</h1>
 
