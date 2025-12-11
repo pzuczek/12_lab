@@ -21,17 +21,18 @@
     <h1>Odczyt i Zapis Danych z PLC (Metoda Bezpośrednia)</h1>
 
     <h2>1. Odczyt Danych (Monitoring)</h2>
+
     <div class="data-field">
       <p>
         <span class="data-label">Aktualna Temperatura (Word):</span>
-        **:="Data_block_1".Temp_Current:** &deg;C
+        **:="Data_block_1".PV:** &deg;C
       </p>
     </div>
 
     <div class="data-field">
       <p>
-        <span class="data-label">Status Pompy 1 (Boolean/Bit):</span>
-        Pompa 1: **:="Data_block_1".Pump_Status:**
+        <span class="data-label">Status zaworu 1 (Boolean/Bit):</span>
+        Zawór 1: **:="Data_block_1".out_pid:**
       </p>
     </div>
 
@@ -43,9 +44,8 @@
         ></label
       >
 
-      <input type="number" id="setpoint"
-      name="**:="Data_block_1".Temp_SetPoint:**"
-      value="**:="Data_block_1".Temp_SetPoint:**" required>
+      <input type="number" id="setpoint" name="**:="Data_block_1".SP:**"
+      value="**:="Data_block_1".SP:**" required>
 
       <button type="submit">Zastosuj Nową Wartość</button>
     </form>
