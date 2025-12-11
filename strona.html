@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Panel Sterowania S7-1200 - Metoda Bezpośrednia</title>
+    <title>Panel Sterowania S7-1200</title>
 
     <meta http-equiv="refresh" content="2" />
 
@@ -20,73 +20,75 @@
     </style>
   </head>
 
-  <!-- inne odświeżanie -->
-  <!-- <script>
-    /**
-     * FUNKCJA ODŚWIEŻAJĄCA DANE AWP
-     * * AP_GenDataRefresh() to wbudowana funkcja dostępna w serwerze
-     * WWW sterownika S7-1200/1500, która inicjuje odczyt nowych
-     * wartości z PLC dla wszystkich zdefiniowanych tagów AWP.
-     */
-    function refreshData() {
-        AP_GenDataRefresh(); 
-    }
-
-    // Uruchomienie odświeżania po załadowaniu strony
-    window.onload = function() {
-        // Ustawia wywołanie funkcji refreshData co 2000 milisekund (2 sekundy)
-        setInterval(refreshData, 2000); 
-    };
-</script> -->
-
-</body>
-</html>
 
   <body>
-    <h1>Odczyt i Zapis Danych z PLC (Metoda Bezpośrednia)</h1>
+    <!-- ZNACZNIKI AWP - Deklaracja zmiennych do zapisu -->
+    <!-- Te linie są niewidoczne na stronie, ale informują PLC o zmiennych -->
+    <!-- AWP_In_Variable Name='"Data_block_1".SP' -->
+    <!-- AWP_In_Variable Name='"Data_block_1".Process_Start' -->
 
-    <h2>1. Odczyt Danych (Monitoring)</h2>
+    <div style="text-align: center; margin-bottom: 20px;">
 
-    <div class="data-field">
-      <p>
-        <span class="data-label">Aktualna Temperatura (Word):</span>
-        **:="Data_block_1".PV:** &deg;C
-      </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Siemens-logo.svg/2560px-Siemens-logo.svg.png" alt="Siemens Logo" width="200">
+        <h2>Odczyt i Zapis Danych z PLC - Grupa B6</h2>
+        <h4>(Mateusz Wójcik, Paweł Żuczek, Mikołaj Wandzel)</h4>
+
+
     </div>
+    <!-- <hr style="margin-top: 80px;"></hr> -->
+    <div style="text-align: center; margin-top: 80px;">
 
-    <div class="data-field">
-      <p>
-        <span class="data-label">Status zaworu 1 (Boolean/Bit):</span>
-        Zawór 1: **:="Data_block_1".out_pid:**
-      </p>
-    </div>
 
-    <h2>2. Zadawanie Wartości (Zapis)</h2>
+      <h3>Odczyt Danych</h3>
+
+
+
+      <div class="data-field">
+        <p>
+          <span class="data-label">Aktualna Wartość ciśnienia [Word]:</span>
+          <span class="data-value">**:="Data_block_1".PV:**</span> bar
+        </p>
+      </div>
+      
+      <div class="data-field">
+        <p>
+          <span class="data-label">Status zaworu [Boolean]:</span>
+          <span class="data-value">**:="Data_block_1".out_pid:**</span>
+        </p>
+      </div>
+  </div>
+  <HR></HR>
+<!-- /////////////////////////////////////////////////////////////////////// -->
+  <div style="text-align: center;">
+    <h3>Zadawanie Wartości</h3>
     <form action="" method="post">
       <label for="setpoint"
         ><span class="data-label"
-          >Zadana Wartość Temperatury (INT):</span
+          >Zadana Wartość Temperatury [INT]:</span
         ></label
       >
 
-      <input type="number" id="setpoint" name="**:="Data_block_1".SP:**"
-      value="**:="Data_block_1".SP:**" required>
+      <input type="number" id="setpoint" name=**:="Data_block_1".SP:**
+      value=**:="Data_block_1".SP:** required>
 
-      <button type="submit">Zastosuj Nową Wartość</button>
+      <button type="submit">Zastosuj</button>
     </form>
-
+    </div>
+<!-- /////////////////////////////////////////////////////////////////////// -->
     <hr />
+  
+    <div style="text-align: center;">
 
-    <h2>3. Zapis Bitowy (Włącz/Wyłącz)</h2>
-    <form action="" method="post">
-      <label for="start_bit"
-        ><span class="data-label">Uruchom Proces:</span></label
-      >
+      <h3>Zezwolenie</h3>
+      <form action="" method="post">
+        <label for="start_bit"
+          ><span class="data-label">Uruchom Proces:</span></label
+        >
 
-      <input type="checkbox" id="start_bit"
-      name="**:="Data_block_1".Process_Start:**" value="1">
+        <input type="checkbox" id="start_bit"
+        name="**:="Data_block_1".Process_Start:**" value="1">
+      </form>
+    </div>
 
-      <button type="submit">Zmień Status</button>
-    </form>
   </body>
 </html>
